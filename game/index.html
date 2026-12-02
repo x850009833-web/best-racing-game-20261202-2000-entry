@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Ridge Grand Prix</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="lap-box"><span id="lap-label">LAP</span><span id="lap-value">1/3</span></div>
+    <div id="pos-box"><span id="pos-value">P4/4</span></div>
+    <div id="timer-box">
+      <div id="race-time">0:00.000</div>
+      <div id="best-lap">BEST —</div>
+    </div>
+    <div id="speed-box"><span id="speed-value">0</span><span id="speed-unit">km/h</span></div>
+    <canvas id="minimap" width="220" height="150"></canvas>
+    <div id="countdown"></div>
+    <div id="toast"></div>
+  </div>
+
+  <!-- Title screen -->
+  <div id="title-screen" class="overlay">
+    <h1>SUNSET RIDGE<br><span>GRAND PRIX</span></h1>
+    <p class="tagline">Three laps. Four drivers. One ridge at golden hour.</p>
+    <div class="colour-picker">
+      <span class="picker-label">YOUR CAR</span>
+      <button class="colour-btn selected" data-colour="teal" style="--c:#14b8a6" aria-label="Teal car">TEAL</button>
+      <button class="colour-btn" data-colour="orange" style="--c:#f97316" aria-label="Orange car">ORANGE</button>
+      <button class="colour-btn" data-colour="violet" style="--c:#8b5cf6" aria-label="Violet car">VIOLET</button>
+    </div>
+    <button id="start-btn" class="big-btn">START RACE</button>
+    <p class="controls-hint">Drive: WASD / Arrow keys &nbsp;·&nbsp; Handbrake: Space &nbsp;·&nbsp; Restart: R &nbsp;·&nbsp; Pause: P &nbsp;·&nbsp; Mute: M</p>
+    <p class="driver-list">COMET (you) vs VEX · JUNO · BRAM — 3 laps of Sunset Ridge</p>
+  </div>
+
+  <!-- Pause screen -->
+  <div id="pause-screen" class="overlay hidden">
+    <h2>PAUSED</h2>
+    <button id="resume-btn" class="big-btn">RESUME</button>
+    <button id="quit-btn" class="big-btn ghost">QUIT TO TITLE</button>
+  </div>
+
+  <!-- Results screen -->
+  <div id="results-screen" class="overlay hidden">
+    <h2>RACE COMPLETE</h2>
+    <p id="results-headline"></p>
+    <table id="standings">
+      <thead><tr><th>POS</th><th>DRIVER</th><th>BEST LAP</th><th>TOTAL</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <button id="again-btn" class="big-btn">RACE AGAIN</button>
+  </div>
+</div>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
